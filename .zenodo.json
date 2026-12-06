@@ -11,7 +11,7 @@
  "license": "CC-BY-4.0",
  "access_right": "open",
  "title": "The saturation number of three vertex-disjoint cycles",
- "description": "<p>Disproves Conjectures 5.1 and 5.3 of Yue Ma (Discrete Mathematics 2025, doi:10.1016/j.disc.2025.114418) on the saturation number and edge spectrum of k vertex-disjoint cycles. For k = 3 the conjectured value n+11 is wrong: sat(n, 3C) = n+8 for every n &ge; 16 (upper bound from a cubic girth-5 graph on 16 vertices; lower bound by a thread lemma and an exhaustive finite check), with exact values n+11, n+10, n+9, n+9 for n = 9..12. For every k &ge; 3, sat(n, kC) &le; n+6k-7-3&lfloor;(k-1)/2&rfloor; for large n. The edge spectrum at n = 14 contains six values outside the conjectured set. Key graphs are verified by three independent programs and Lean 4 kernel checks.</p><p>Computations and drafting were assisted by an AI system; all results were checked as described in the note.</p>",
+ "description": "<p>Disproves Conjectures 5.1 and 5.3 of Yue Ma (Discrete Mathematics 2025, doi:10.1016/j.disc.2025.114418) on the saturation number and edge spectrum of k vertex-disjoint cycles. For k = 3: sat(n, 3C) = n+8 for every n &ge; 16 (upper bound from a cubic girth-5 graph on 16 vertices; lower bound by a thread lemma and an exhaustive finite check done by two independent programs), and exact values n+11, n+10, n+9 for n = 9, 10, 11..15. For every k &ge; 3, sat(n, kC) &le; n+6k-7-3&lfloor;(k-1)/2&rfloor; for large n. The edge spectrum at n = 14 contains [23,41] and {43,47,51,55}, of which 23, 24, 32, 34, 38, 40, 41 lie outside the conjectured set. Version 1.1: exact values for n = 13..15, second independent implementation, full proofs of the thread and gluing lemmas, number-audit script. Key graphs are also checked with Lean 4 kernel checks.</p><p>Computations and drafting were assisted by an AI system; all results were checked as described in the paper.</p>",
  "keywords": [
   "graph saturation",
   "disjoint cycles",
@@ -32,5 +32,6 @@
    "resource_type": "publication-preprint",
    "scheme": "arxiv"
   }
- ]
+ ],
+ "version": "1.1"
 }

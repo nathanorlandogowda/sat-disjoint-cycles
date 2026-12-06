@@ -1,0 +1,29 @@
+Dear Editor,
+
+Please consider the enclosed manuscript, "The saturation number of three vertex-disjoint cycles", for publication
+in Discrete Mathematics.
+
+A graph is kC_{>=3}-saturated if it has no k vertex-disjoint cycles but adding any edge creates k such cycles.
+In a recent paper in this journal (Discrete Math. 2025, 114418), Y. Ma determined sat(n, 2C_{>=3}) = n+5, proved
+sat(n, kC_{>=3}) <= n+6k-7, and conjectured equality for all k >= 3 (Conjecture 5.1); Ma also conjectured an explicit
+description of the edge spectrum ES(n, 3C_{>=3}) (Conjecture 5.3).
+
+We determine the saturation number for k = 3: sat(n, 3C_{>=3}) = n+8 for every n >= 16, three less than the
+conjectured n+11. The upper bound comes from a cubic 3-connected graph of girth 5 on 16 vertices. The lower bound
+reduces, through a thread-shortening lemma, to a finite check over multigraphs with at most 14 vertices, which we
+carried out with two independent programs; the small saturated graphs are also verified in the Lean 4 kernel.
+We also give exact values of the saturation number for every n >= 9, an improved upper bound sat(n, kC_{>=3}) <= n+6k-7-3*floor((k-1)/2) for every
+k >= 3, and saturated graphs on 14 vertices whose numbers of edges lie outside the set predicted by Conjecture 5.3.
+
+Since the paper answers questions raised in Discrete Mathematics and uses the extremal and structural methods of
+this journal, we believe it is a good fit. All code, data and Lean files are openly available
+(doi:10.5281/zenodo.24885707).
+
+MSC 2020: 05C35, 05C38.
+
+The manuscript is not under consideration elsewhere.
+
+Sincerely,
+Nathan Orlando Gowda
+Digital Business Study Program, Faculty of Economics and Business, Universitas Padjadjaran
+nathan25002@mail.unpad.ac.id

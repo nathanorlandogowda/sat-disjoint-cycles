@@ -128,3 +128,9 @@ bases with a saturated minimal realisation are K4 and K5. With the hand lemmas L
 **sat(n,3C≥3) ≥ n+8 for every n ≥ 6**, hence **sat(n,3C≥3) = n+8 for every n ≥ 16** and c* = 8.
 Labels: L1–L3 PROVEN (short); L4–L6 PROVEN (proof sketch in note §3, to be written out in full); finite part COMPUTED
 (two implementations inside basechk, 0 mismatches).
+
+---
+## v1.1 update (Dec 6, 2026)
+Exact values: sat(n,3C>=3) = n+11 (n=9), n+10 (n=10), n+9 (11<=n<=15), n+8 (n>=16). n=13..15 are new: PROVEN, computer-assisted
+(Proposition prop:finite8 of the paper; two independent programs). ES(14,3C>=3) contains [23,41] u {43,47,51,55}.
+The paper (paper/gowda_sat_disjoint_cycles.pdf) supersedes the sketches above; run `python -I audit.py` inside paper/.

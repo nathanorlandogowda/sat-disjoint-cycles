@@ -22,6 +22,7 @@
 \journal{Discrete Mathematics}
 
 \begin{document}
+\sloppy
 
 \begin{frontmatter}
 
@@ -33,19 +34,19 @@
 \address{Digital Business Study Program, Faculty of Economics and Business, Universitas Padjadjaran, Jl.\ Ir.\ Soekarno km 21, Jatinangor, Sumedang 45363, West Java, Indonesia}
 
 \begin{abstract}
-A graph is $\kC$-saturated if it does not contain $k$ vertex-disjoint cycles but the addition of any edge creates $k$ vertex-disjoint cycles. Ma (Discrete Math.\ 2025) determined $\sat(n,2C_{\ge3})=n+5$, proved $\sat(n,\kC)\le n+6k-7$, and conjectured equality for all $k\ge3$ and $n\ge4k-3$; Ma also conjectured an explicit description of the edge spectrum $\ES(n,\tC)$ for $n\ge14$. We show that both conjectures fail. For $k=3$ we prove that $\sat(n,\tC)=n+8$ for every $n\ge16$, the upper bound coming from a cubic graph of girth $5$ on $16$ vertices; we also determine $\sat(n,\tC)$ exactly for $n\le 12$ (the values are $n+11,n+10,n+9,n+9$ for $n=9,10,11,12$). The lower bound reduces, by a thread-shortening lemma, to a finite check over multigraphs with at most $14$ vertices, which we carry out with two independent programs. For general $k$ we obtain $\sat(n,\kC)\le n+6k-7-3\lfloor (k-1)/2\rfloor$ for all large $n$. Finally, $\ES(14,\tC)$ contains $24,32,34,38,40,41$, none of which is in the conjectured set.
+A graph is $\kC$-saturated if it does not contain $k$ vertex-disjoint cycles but the addition of any edge creates $k$ vertex-disjoint cycles. Ma (Discrete Math.\ 2025) determined $\sat(n,2C_{\ge3})=n+5$, proved $\sat(n,\kC)\le n+6k-7$, and conjectured equality for all $k\ge3$ and $n\ge4k-3$; Ma also conjectured an explicit description of the edge spectrum $\ES(n,\tC)$ for $n\ge14$. We show that both conjectures fail. For $k=3$ we prove that $\sat(n,\tC)=n+8$ for every $n\ge16$, the upper bound coming from a cubic graph of girth $5$ on $16$ vertices; we also determine $\sat(n,\tC)$ for all $n\ge9$: it equals $n+11$, $n+10$ for $n=9,10$, $n+9$ for $11\le n\le15$, and $n+8$ for $n\ge16$. The lower bound reduces, by a thread-shortening lemma, to a finite check over multigraphs with at most $14$ vertices (at most $15$ for the cases $n\le15$), which we carry out with two independent programs. For general $k$ we obtain $\sat(n,\kC)\le n+6k-7-3\lfloor (k-1)/2\rfloor$ for all large $n$. Finally, $\ES(14,\tC)\supseteq[23,41]\cup\{43,47,51,55\}$, which contains $23,24,32,34,38,40,41$, values outside the conjectured set.
 \end{abstract}
 
 \begin{keyword}
-Saturation number \sep Disjoint cycles \sep Edge spectrum \sep Computer-assisted proof
-\MSC[2020] 05C35 \sep 05C38
+Saturation number \sep Disjoint cycles \sep Edge spectrum \sep Computer-assisted proof \sep Erd\H{o}s--P\'osa
+\MSC[2020] 05C35 \sep 05C38 \sep 68V05
 \end{keyword}
 
 \end{frontmatter}
 
 \section{Introduction}
 
-All graphs are finite and simple unless stated otherwise. For a family $\mathcal{F}$ a graph $G$ is \emph{$\mathcal{F}$-saturated} if $G$ contains no member of $\mathcal F$ but $G+e$ does for every $e\notin E(G)$; $\sat(n,\mathcal F)$ is the minimum and $\ES(n,\mathcal F)$ the set of possible sizes of $n$-vertex $\mathcal F$-saturated graphs. We write $\kC$ for the family of graphs consisting of $k$ vertex-disjoint cycles, and $\nu(G)$ for the maximum number of vertex-disjoint cycles of $G$; thus $G$ is $\kC$-saturated iff $\nu(G)\le k-1$ and $\nu(G+e)\ge k$ for all non-edges $e$.
+All graphs are finite and simple unless stated otherwise. Saturation numbers go back to K\'aszonyi and Tuza \cite{KT}; see \cite{FFS} for a survey. For a family $\mathcal{F}$ a graph $G$ is \emph{$\mathcal{F}$-saturated} if $G$ contains no member of $\mathcal F$ but $G+e$ does for every $e\notin E(G)$; $\sat(n,\mathcal F)$ is the minimum and $\ES(n,\mathcal F)$ the set of possible sizes of $n$-vertex $\mathcal F$-saturated graphs. We write $\kC$ for the family of graphs consisting of $k$ vertex-disjoint cycles, and $\nu(G)$ for the maximum number of vertex-disjoint cycles of $G$; thus $G$ is $\kC$-saturated if and only if $\nu(G)\le k-1$ and $\nu(G+e)\ge k$ for all non-edges $e$. For a multigraph, a loop and a pair of parallel edges count as cycles (of lengths $1$ and $2$), and $\nu$ counts vertex-disjoint cycles in this sense. The largest number of edges of an $n$-vertex graph with $\nu\le k-1$, for $n$ sufficiently large in terms of $k$, was determined by Erd\H{o}s and P\'osa \cite{EP} and Justesen \cite{Ju}; for $k$ disjoint triangles, $\sat(n,kK_3)=n+6k-7$ for $n\ge12k-9$ \cite{FFGJ} and for $n\ge9k-4$ \cite{ZK}, the same value that Conjecture~\ref{conj1} predicts for cycles.
 
 Ma \cite{Ma} proved $\sat(n,2C_{\ge3})=n+5$ for $n\ge7$, determined $\ES(n,2C_{\ge3})$, showed $\sat(n,\kC)\le n+6k-7$ for $n\ge 4k-3$, and posed:
 
@@ -59,99 +60,157 @@ For $n\ge14$, $\ES(n,\tC)=[n+11,3n-11]\cup\{3n-9,3n-6,3n-5\}\cup\{n+1+4t: t\in[5
 
 \begin{theorem}\label{thm:main}
 \begin{enumerate}
-\item[(a)] $\sat(n,\tC)=n+11,\,n+10,\,n+9,\,n+9$ for $n=9,10,11,12$, and $\sat(n,\tC)\le n+9$ for $n\ge11$.
-\item[(b)] $\sat(n,\tC)=n+8$ for every $n\ge16$, and $n+8\le\sat(n,\tC)\le n+9$ for $n\in\{13,14,15\}$.
+\item[(a)] $\sat(n,\tC)=n+11$ for $n=9$, $n+10$ for $n=10$, and $n+9$ for $11\le n\le15$.
+\item[(b)] $\sat(n,\tC)=n+8$ for every $n\ge16$; more precisely, $\sat(n,\tC)\ge n+8$ for every $n\ge6$, and there is no $\tC$-saturated graph with excess $8$ on at most $15$ vertices.
 \item[(c)] For $k\ge3$, writing $k-1=2j+r$ with $r\in\{0,1\}$, $\sat(n,\kC)\le n+6k-7-3j$ for $n\ge 15j+4r+1$.
-\item[(d)] $\{24,32,34,38,40,41\}\subseteq\ES(14,\tC)$.
+\item[(d)] $[23,41]\cup\{43,47,51,55\}\subseteq\ES(14,\tC)$; of these, $23,24,32,34,38,40,41$ are not in the set of Conjecture~\ref{conj2}.
 \end{enumerate}
-In particular Conjecture~\ref{conj1} is false for every $k\ge3$ (for $k=3$ already at $n=10$), and Conjecture~\ref{conj2} is false for $n=14$.
+In particular Conjecture~\ref{conj1} fails for every $k\ge3$ and all $n\ge15j+4r+1$; for $k=3$ it holds at $n=9$ and fails for every $n\ge10$; and Conjecture~\ref{conj2} is false for every $n\ge14$, since by (a) and (b) there is an $n$-vertex $\tC$-saturated graph with at most $n+9<n+11$ edges.
 \end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccccc}
+\toprule
+$n$ & $9$ & $10$ & $11$ & $12$ & $13$ & $14$ & $15$ & $\ge16$\\
+\midrule
+$\sat(n,\tC)-n$ & $11$ & $10$ & $9$ & $9$ & $9$ & $9$ & $9$ & $8$\\
+Conjecture~\ref{conj1} & $11$ & $11$ & $11$ & $11$ & $11$ & $11$ & $11$ & $11$\\
+\bottomrule
+\end{tabular}
+\caption{$\sat(n,\tC)-n$ compared with Conjecture~\ref{conj1}.}\label{tab:values}
+\end{table}
+
+\paragraph{Idea of the proof} The upper bounds come from three explicit graphs, trees attached at a good vertex (Lemma~\ref{lem:trees}) and gluing at a vertex (Lemma~\ref{lem:glue}). For the lower bound, a saturated graph without its pendant trees is a subdivision $H$ of a multigraph $B$ of the same excess $c$, with $|V(B)|\le2c$. Lemma~\ref{lem:thread} turns the saturation of $H$ into conditions on $B$ that are monotone in the subdivision lengths, so it suffices to test one minimal realisation $R(B)$ per base: a finite search over multigraphs with at most $14$ (respectively $15$) vertices.
 
 \section{Constructions}
 
 Let $G_{10}$, $G_{11}$ and $G_{16}$ be the graphs on $\{0,\dots,n-1\}$ with edge sets
 \begin{align*}
-E(G_{10})&=\{04,05,06,08,14,16,17,19,25,27,28,29,36,37,38,45,49,58,59,79\},\\
-E(G_{11})&=\{0\,4,0\,5,0\,6,0\,10,1\,5,1\,6,1\,7,2\,6,2\,7,2\,8,2\,10,3\,7,3\,8,3\,9,4\,8,4\,9,4\,10,5\,9,6\,10,8\,10\},\\
+E(G_{10})&=\{0\,4,0\,5,0\,6,0\,8,1\,4,1\,6,1\,7,1\,9,\\
+&\qquad 2\,5,2\,7,2\,8,2\,9,3\,6,3\,7,3\,8,4\,5,4\,9,5\,8,5\,9,7\,9\},\\
+E(G_{11})&=\{0\,4,0\,5,0\,6,0\,10,1\,5,1\,6,1\,7,2\,6,2\,7,\\
+&\qquad 2\,8,2\,10,3\,7,3\,8,3\,9,4\,8,4\,9,4\,10,5\,9,6\,10,8\,10\},\\
 E(G_{16})&=\{0\,7,0\,8,0\,12,1\,8,1\,9,1\,10,2\,9,2\,11,2\,13,3\,9,3\,14,3\,15,4\,10,4\,13,4\,14,\\
 &\qquad 5\,11,5\,12,5\,14,6\,12,6\,13,6\,15,7\,10,7\,11,8\,15\}.
 \end{align*}
-$G_{16}$ is cubic, $3$-connected and has girth $5$.
+$G_{16}$ is cubic, $3$-connected, has girth $5$ and diameter $4$, and its automorphism group has order $4$. Among the $49$ connected cubic graphs of girth at least $5$ on $16$ vertices it is the only $\tC$-saturated one (both programs).
 
-Call a vertex $y$ of a $\tC$-saturated graph $G$ \emph{good} if for every $z\ne y$ there is a $y$--$z$ path $P$ such that $\nu(G-V(P))\ge2$.
+Let $G$ be a graph with $\nu(G)=x$. A vertex $y$ of $G$ is \emph{good} if for every $z\ne y$ there is a $y$--$z$ path $P$ such that $\nu(G-V(P))\ge x$; for a $\tC$-saturated graph that is not complete, $x=2$. Applying this to any $z\ne y$ gives $\nu(G-y)\ge x$.
 
 \begin{lemma}\label{lem:trees}
-If $G$ is $\kC$-saturated and $y$ is good (with $k-1$ in place of $2$), then attaching any tree at $y$ gives a $\kC$-saturated graph in which $y$ is still good. Deleting a leaf of a $\kC$-saturated graph gives a $\kC$-saturated graph.
+If $G$ is $\kC$-saturated with $\nu(G)=k-1$ and $y$ is good, then attaching any tree at $y$ gives a $\kC$-saturated graph in which $y$ is still good. Deleting a leaf of a $\kC$-saturated graph gives a $\kC$-saturated graph.
 \end{lemma}
 \begin{proof}
-Trees create no cycles. A new edge $tz$ with $t$ in the tree is closed into a cycle by the tree path from $t$ to $y$ followed by the path $P$ of the definition (or, if $z$ is in a tree at $y$, by tree paths through $y$, using $\nu(G-y)\ge k-1$, which follows from goodness applied to a neighbour of $y$). For the second claim, a leaf lies on no cycle of $G+e$ unless $e$ is incident with it.
+Trees create no cycles, so the new graph $G'$ has $\nu(G')=\nu(G)\le k-1$, and non-edges inside $G$ are handled by the saturation of $G$. Recall $\nu(G-y)\ge k-1$. A new edge $tz$ with $t$ a tree vertex and $z\in V(G)\setminus\{y\}$ closes the cycle formed by the tree path from $t$ to $y$ and the path $P$ of the definition for $z$; it is disjoint from $k-1$ disjoint cycles of $G-V(P)$. If $z=y$, or $z$ is another tree vertex, the new edge closes a cycle inside $\{y\}\cup(\text{trees})$, disjoint from $k-1$ disjoint cycles of $G-y$. The same paths show that $y$ is good in $G'$. For the second claim, let $\ell$ be a leaf of a $\kC$-saturated graph $G$ and $e$ a non-edge of $G-\ell$; the $k$ disjoint cycles of $G+e$ avoid $\ell$, which has degree $1$ in $G+e$, so they lie in $(G-\ell)+e$, and $\nu(G-\ell)\le\nu(G)\le k-1$.
 \end{proof}
 
 \begin{proposition}\label{prop:graphs}
 $G_{10}$, $G_{11}$, $G_{16}$ are $\tC$-saturated and all their vertices are good.
 \end{proposition}
-This is a finite verification; we checked it with two independent programs and in the Lean~4 kernel (Section~\ref{sec:comp}). For $G_{16}$ a short argument for $\nu(G_{16})\le2$ is available: three disjoint cycles in a graph of girth $5$ on $16$ vertices have lengths in $\{5,6\}$, and $G_{16}$ has exactly four $5$-cycles and thirteen $6$-cycles, no three of which are pairwise disjoint.
+This is a finite verification; we checked it with two independent programs and, except for the goodness of the vertices of $G_{16}$, in the Lean~4 kernel (Section~\ref{sec:comp}). For $G_{16}$ a short argument for $\nu(G_{16})\le2$ is available: three disjoint cycles in a graph of girth $5$ on $16$ vertices have lengths $5,5,5$ or $5,5,6$, so they are $5$- and $6$-cycles, and $G_{16}$ has exactly four $5$-cycles and thirteen $6$-cycles, no three of which are pairwise disjoint.
 
-Theorem~\ref{thm:main}(a) upper bounds and (b) upper bound follow from Proposition~\ref{prop:graphs} and Lemma~\ref{lem:trees}. For (c), glue $j$ copies of $G_{16}$ and $r$ copies of $K_5$ at one common good vertex; Ma's gluing argument \cite[Lemma 2.2]{Ma} applies verbatim (each block $B_t$ with $\nu(B_t)=x_t$ is $(x_t+1)C_{\ge3}$-saturated and the common vertex is good in it), and then attach a tree. The glued graph has $15j+4r+1$ vertices and $24j+10r$ edges.
+The upper bounds $\sat(n,\tC)\le n+9$ for $n\ge11$ and $\le n+8$ for $n\ge16$ follow from Proposition~\ref{prop:graphs} and Lemma~\ref{lem:trees}; the exact values in (a) for $n\le12$ come from the exhaustive search of Section~\ref{sec:comp}, and for $13\le n\le15$ from Propositions~\ref{prop:finite} and~\ref{prop:finite8}; for $n=9$ the upper bound is Ma's construction.
+
+For (c) we use the argument of \cite[Lemma 2.2]{Ma}, which we repeat in the form needed here.
+\begin{lemma}\label{lem:glue}
+Let $D_1,\dots,D_s$ be graphs with $\nu(D_t)=x_t\ge1$ such that $D_t$ is $(x_t+1)C_{\ge3}$-saturated and has a good vertex $y_t$. Identify all $y_t$ to one vertex $y$. The resulting graph $D$ is $(1+\sum_t x_t)C_{\ge3}$-saturated, $\nu(D)=\sum_t x_t$, and $y$ is good in $D$.
+\end{lemma}
+\begin{proof}
+Every cycle of $D$ lies in one $D_t$, and at most one of a family of disjoint cycles passes through $y$; so $\nu(D)\le\sum_t x_t$, with equality because $\nu(D_t-y)\ge x_t$ for all $t$. Let $k=1+\sum_t x_t$. A non-edge inside $D_t$ gives $x_t+1$ disjoint cycles in $D_t+e$, and $D_{t'}-y$ contains $x_{t'}$ disjoint cycles for $t'\ne t$: together $k$. For a non-edge $uv$ with $u\in V(D_t)\setminus\{y\}$, $v\in V(D_{t'})\setminus\{y\}$, $t\ne t'$, take goodness paths $P$ from $y$ to $u$ in $D_t$ and $P'$ from $y$ to $v$ in $D_{t'}$; the cycle $P\cup P'+uv$, $x_t$ disjoint cycles of $D_t-V(P)$, $x_{t'}$ of $D_{t'}-V(P')$ and $x_{t''}$ of $D_{t''}-y$ for the other $t''$ give $k$ disjoint cycles. The same paths show that $y$ is good in $D$.
+\end{proof}
+Take $j$ copies of $G_{16}$ ($x=2$) and $r$ copies of $K_5$ ($x=1$; $K_5$ is $2C_{\ge3}$-saturated, being complete, and every vertex is good since $K_5-\{y,z\}=K_3$). Lemma~\ref{lem:glue} gives a $kC_{\ge3}$-saturated graph, $k=2j+r+1$, with $15j+4r+1$ vertices and $24j+10r$ edges, that is, excess $9j+6r-1=6k-7-3j$, and a good vertex at which Lemma~\ref{lem:trees} attaches a tree. For $k=4$ ($n=20$) and $k=5$ ($n=31$) we also checked the glued graphs directly by computer.
 
 \section{The lower bound}
 
-A connected leafless graph $H$ that is not a cycle is a subdivision of a unique multigraph $B=B(H)$ of minimum degree at least $3$ (loops and parallel edges allowed), its \emph{base}; $|E(H)|-|V(H)|=|E(B)|-|V(B)|=\tfrac12\sum_{v\in V(B)}(d_B(v)-2)$, so $|V(B)|\le 2c$ when the excess is $c$. Cycles of $H$ correspond to cycles of $B$ (a loop or a pair of parallel edges is a cycle of $B$), preserving vertex-disjointness. For $e\in E(B)$ let $t_e$ be the number of subdivision vertices on $e$.
+A connected leafless graph $H$ with a vertex of degree at least $3$ is a subdivision of a unique multigraph $B=B(H)$ of minimum degree at least $3$ (loops and parallel edges allowed), its \emph{base}: the vertices of degree at least $3$ in $H$ are the \emph{branch vertices}, and every maximal path of $H$ whose interior vertices have degree $2$ (a \emph{thread}) becomes an edge of $B$, a loop if both its ends coincide. Then $|E(H)|-|V(H)|=|E(B)|-|V(B)|=\tfrac12\sum_{v\in V(B)}(d_B(v)-2)$, so $|V(B)|\le 2c$ when the excess is $c$. For $e\in E(B)$ let $T_e$ be the set of interior vertices of its thread and $t_e=|T_e|$. Cycles of $H$ correspond bijectively to cycles of $B$ (a loop, and a pair of parallel edges, count as cycles of $B$): a cycle of $H$ meets $T_e$ in all of $T_e$ or not at all, and it is determined by the set of edges $e$ whose thread it uses. In particular, for $S\subseteq V(H)$ the cycles of $H-S$ correspond to the cycles of the multigraph obtained from $B$ by deleting the branch vertices in $S$ and the edges $e$ with $T_e\cap S\ne\emptyset$, and $\nu(H)=\nu(B)$. For $W\subseteq V(B)$ we say $W$ is connected in a multigraph $B'$ if $B'[W]$ is connected.
 
 \begin{lemma}[thread lemma]\label{lem:thread}
-Let $H$ be a subdivision of $B$ with $\nu(B)\le2$. Then $H$ is $\tC$-saturated if and only if:
+Let $B$ be a connected multigraph of minimum degree at least $3$ with $\nu(B)\le2$, and let $H$ be a \emph{simple} subdivision of $B$. Then $H$ is $\tC$-saturated if and only if the following hold.
 \begin{enumerate}
-\item[(1)] for all branch vertices $u,v$ non-adjacent in $H$, some connected $W\subseteq V(B)$ with $u,v\in W$ has $\nu(B-W)\ge2$;
-\item[(2)] for every $e=ab$ with $t_e\ge1$ and every branch vertex $z\notin\{a,b\}$, some $w\in\{a,b\}$ and connected $W$ of $B-e$ containing $w,z$ have $\nu((B-e)-W)\ge2$; if $t_e\ge2$ ($t_e\ge3$ for a loop) the same holds for $z\in\{a,b\}$;
-\item[(3)] if $t_e\ge3$ then $\nu(B-e)\ge2$;
-\item[(4)] for distinct $e,f$ with $t_e,t_f\ge1$, some $w\in e$, $w'\in f$ and connected $W$ of $B-e-f$ containing $w,w'$ have $\nu((B-e-f)-W)\ge2$.
+\item[(1)] For all branch vertices $u,v$ non-adjacent in $H$, some $W\subseteq V(B)$ with $u,v\in W$, connected in $B$, has $\nu(B-W)\ge2$.
+\item[(2)] For every $e\in E(B)$ with ends $a,b$ (possibly $a=b$) and $t_e\ge1$, and every branch vertex $z\notin\{a,b\}$: there are $w\in\{a,b\}$ and $W\ni w,z$ connected in $B-e$ with $\nu((B-e)-W)\ge2$. If moreover $t_e\ge2$ and $a\ne b$, or $t_e\ge3$ and $a=b$, the same holds for $z\in\{a,b\}$.
+\item[(3)] For every $e$ with $t_e\ge3$: $\nu(B-e)\ge2$.
+\item[(4)] For all distinct $e,f\in E(B)$ with $t_e,t_f\ge1$: there are an end $w$ of $e$, an end $w'$ of $f$ and $W\ni w,w'$ connected in $B-e-f$ with $\nu((B-e-f)-W)\ge2$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Write $T_e$ for the set of interior vertices of the thread of $e$; for a non-loop $e=ab$ it induces a path $x_1\cdots x_{t_e}$ with $x_1\sim a$, $x_{t_e}\sim b$, and for a loop at $a$ both ends of the path are joined to $a$. Every cycle of $H$ contains all of $T_e$ or none of it, and the cycles of $H$ avoiding a set $S$ of vertices correspond to the cycles of $B$ avoiding the branch vertices in $S$ and the edges $e$ with $T_e\cap S\ne\emptyset$; in particular $\nu(H)=\nu(B)\le2$. Hence $H$ is saturated iff for every non-edge $uv$ of $H$ there is a $u$--$v$ path $Q$ of $H$ such that $H-V(Q)$ has two disjoint cycles. We go through the possible non-edges.
+Since $\nu(H)=\nu(B)\le2$, and since in $H+uv$ at most one of three disjoint cycles uses $uv$, $H$ is saturated iff for every non-edge $uv$ of $H$ there is a $u$--$v$ path $Q$ in $H$ with $\nu(H-V(Q))\ge2$ (the cycle is $Q+uv$). For a non-loop $e$ with ends $a,b$ write $T_e=\{x_1,\dots,x_{t_e}\}$ along the thread, $x_1\sim a$, $x_{t_e}\sim b$; for a loop at $a$ both $x_1$ and $x_{t_e}$ are adjacent to $a$. Two facts are used repeatedly.
 
-\emph{(1) $u,v$ branch vertices.} A $u$--$v$ path $Q$ of $H$ is a base path $Q'$ with its threads, and the cycles of $H-V(Q)$ are the cycles of $B-V(Q')$. If $Q'$ lies in a connected set $W$, then $B-W\subseteq B-V(Q')$; conversely $W=V(Q')$ is connected. So the requirement is (1).
+\emph{(F1)} Let $Q$ be a path of $H$ with both ends outside $T_e$. Then $Q$ either avoids $T_e$ or contains all of $T_e$, because the vertices of $T_e$ have degree $2$ and their only neighbours outside $T_e$ are the ends of $e$. Hence a path between branch vertices is the subdivision of a path of $B$ (its \emph{base path}), and vice versa.
 
-\emph{(2) $u=x\in T_e$, $v=z$ a branch vertex not adjacent to $x$.} Starting at $x$, the path $Q$ runs inside $T_e$ to an end $w$ of $e$ and then never re-enters $T_e$ (re-entering through the other end could only lead back towards $x$). After $Q$ is removed, the vertices of $T_e\setminus V(Q)$ lie on no cycle. So the remaining cycles are cycles of $(B-e)-V(Q'')$, where $Q''$ is the $w$--$z$ part of $Q$, a base path of $B-e$ (trivial if $w=z$). This gives (2). A vertex $x\in T_e$ is non-adjacent to an end $z$ of $e$ for some choice of $x$ exactly when $t_e\ge2$, or $t_e\ge3$ if $e$ is a loop.
+\emph{(F2)} Let $Q$ be a path of $H$ starting at $x\in T_e$ and ending outside $T_e$. Then $Q$ starts with the segment of the thread from $x$ to one end $w$ of $e$ and afterwards never returns to $T_e$: the only way back is through the other end of the thread, after which the path would be trapped inside $T_e$ (the thread ends at the vertices already used, or at $w$), contradicting that its last vertex is outside $T_e$. For a loop the same holds with $w=a$. So $Q$ is a thread segment followed by a path of $H-T_e$ from $w$, and by (F1) the latter is the subdivision of a path of $B-e$ starting at $w$.
 
-\emph{(3) $u,v\in T_e$ non-adjacent.} This happens iff $t_e\ge3$. Either $Q$ stays inside $T_e$, or it runs from $u$ to one end of $e$, through $B-e$, and back into $T_e$ at the other end. In both cases the two further cycles avoid $T_e$, so they lie in $B-e$. Conversely, if $\nu(B-e)\ge2$, the cycle formed by $uv$ and the segment of $T_e$ between $u$ and $v$ works. This gives (3).
+Now let $uv$ be a non-edge of $H$. Up to swapping $u$ and $v$, exactly one of the following cases occurs.
 
-\emph{(4) $u\in T_e$, $v\in T_f$, $e\ne f$.} As in (2), $Q$ leaves $T_e$ at an end $w$ of $e$, runs through $B-e-f$ to an end $w'$ of $f$, and enters $T_f$. The other cycles avoid $T_e\cup T_f\cup V(Q)$. This gives (4).
+\emph{Case 1: $u,v$ branch vertices.} By (F1), $Q$ is the subdivision of a $u$--$v$ path $Q'$ of $B$, and $V(Q)$ contains the branch vertices $V(Q')$ and only threads of edges with both ends in $V(Q')$. Hence the cycles of $H-V(Q)$ correspond to the cycles of $B-V(Q')$. If $Q$ exists, then $W=V(Q')$ is connected in $B$ and $\nu(B-W)\ge2$. Conversely, given $W$ as in (1), take a $u$--$v$ path $Q'$ in $B[W]$ and let $Q$ be its subdivision; then $B-V(Q')\supseteq B-W$, so $\nu(H-V(Q))=\nu(B-V(Q'))\ge2$. This is condition (1).
 
-In each case the converse is immediate: the path, together with the two cycles supplied by the condition, gives three disjoint cycles in $H+uv$.
+\emph{Case 2: $u=x\in T_e$ and $v=z$ a branch vertex.} By (F2), $Q$ consists of the thread segment from $x$ to an end $w$ of $e$ followed by the subdivision of a $w$--$z$ path $Q''$ of $B-e$ (trivial if $w=z$). Every cycle of $H-V(Q)$ avoids $T_e$ (it cannot contain all of $T_e$, as $x\in V(Q)$), so these cycles correspond to the cycles of $(B-e)-V(Q'')$. As in Case 1, a suitable $Q$ exists iff there are $w\in\{a,b\}$ and $W\ni w,z$ connected in $B-e$ with $\nu((B-e)-W)\ge2$; for the converse we use that the thread segment from $x$ to $w$ meets no thread of an edge of $B-e$. It remains to see for which $z$ such a non-edge exists. Every $x\in T_e$ is non-adjacent to every branch vertex $z\notin\{a,b\}$. For $z=a$ there is $x\in T_e$ with $xa\notin E(H)$ iff $t_e\ge2$ when $e$ is not a loop and $t_e\ge3$ when $e$ is a loop (then $x_2$ works); the same for $z=b$. This gives condition (2).
+
+\emph{Case 3: $u,v\in T_e$ for one edge $e$.} Two vertices of $T_e$ are non-adjacent iff they are not consecutive on the thread; such a pair exists iff $t_e\ge3$ (for a loop the thread is the path $x_1\cdots x_{t_e}$, so $x_1,x_3$ is a non-consecutive pair when $t_e\ge3$, and for $t_e\le2$ there is none). If $Q$ exists, the two further cycles avoid $u\in T_e$, so they avoid $T_e$ and correspond to two disjoint cycles of $B-e$. Conversely, if $\nu(B-e)\ge2$, let $Q$ be the segment of the thread between $u$ and $v$ inside $T_e$; two disjoint cycles of $B-e$ give two disjoint cycles of $H$ avoiding $T_e\supseteq V(Q)$. This is condition (3).
+
+\emph{Case 4: $u\in T_e$, $v\in T_f$, $e\ne f$.} Such vertices are never adjacent. By (F2) applied at both ends, $Q$ consists of a thread segment from $u$ to an end $w$ of $e$, the subdivision of a $w$--$w'$ path $Q''$ of $B-e-f$ (trivial if $w=w'$), and a thread segment from an end $w'$ of $f$ to $v$. The cycles of $H-V(Q)$ avoid $T_e\cup T_f$ and correspond to the cycles of $(B-e-f)-V(Q'')$. As in Case 1 this gives condition (4).
+
+Since these cases exhaust the non-edges of $H$, the lemma follows.
 \end{proof}
 
-All conditions are monotone in the $t_e$. Increasing some $t_e$ only adds conditions; two branch vertices lose adjacency only when every edge between them becomes subdivided; and conditions (2) and (4) for an edge $e$ depend only on $B-e$, so they are the same for all edges of a parallel class. Any simple subdivision of $B$ subdivides all but at most one edge of each parallel class and subdivides every loop at least twice. Hence:
+The conditions are monotone in the vector $(t_e)$: the conditions involving an edge $e$ only appear, never disappear, when $t_e$ grows; conditions (2)--(4) do not depend on the values of the $t_e$ otherwise; and two branch vertices $u\ne v$ become non-adjacent in $H$ only when every edge of $B$ between them is subdivided. If $H$ is simple, then in every parallel class of non-loop edges at most one edge has $t_e=0$, and every loop has $t_e\ge2$. Choose in every parallel class of non-loop edges one edge $e_0$, taking the unsubdivided edge of $H$ if there is one, and let $R$ be the subdivision of $B$ with $t_{e_0}=0$, $t_e=1$ for the other edges of the class, and $t_e=2$ for every loop. Then $R$ is simple, its vector $(t_e)$ is at most that of $H$ coordinatewise, and the same pairs of branch vertices are adjacent in $R$ as in $B$; so every condition required for $R$ is also required for $H$. Up to isomorphism $R$ does not depend on the choices of the $e_0$. Hence:
 
 \begin{corollary}\label{cor:min}
-If some subdivision of $B$ is $\tC$-saturated, so is the \emph{minimal realisation} $R(B)$, in which one edge of every parallel class is kept, the other parallel edges are subdivided once, and every loop is subdivided twice.
+Let $B$ be a connected multigraph of minimum degree at least $3$ with $\nu(B)\le2$. If some simple subdivision of $B$ is $\tC$-saturated, so is the \emph{minimal realisation} $R(B)$, in which one edge of every parallel class is kept, the other parallel edges are subdivided once, and every loop is subdivided twice.
 \end{corollary}
 
 \begin{proposition}[computer-assisted]\label{prop:finite}
 Let $B$ be a connected multigraph with minimum degree at least $3$, $\nu(B)\le2$ and $|E(B)|-|V(B)|\le7$. If $R(B)$ is $\tC$-saturated then $B\in\{K_4,K_5\}$.
 \end{proposition}
 
+\begin{proposition}[computer-assisted]\label{prop:finite8}
+Let $B$ be a connected multigraph with minimum degree at least $3$, $\nu(B)\le2$, $|E(B)|-|V(B)|=8$ and $|V(R(B))|\le15$. Then $R(B)$ is not $\tC$-saturated.
+\end{proposition}
+
 \begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}(b)]
-Let $G$ be $\tC$-saturated on $n\ge6$ vertices with at most $n+7$ edges. $G$ is not complete ($K_n$ has $n(n-3)/2\ge9$ excess edges for $n\ge6$), so $\nu(G)=2$ and $G$ is connected (an edge between two components creates no cycle). Deleting leaves (Lemma~\ref{lem:trees}) yields a leafless $\tC$-saturated core $H$ with the same excess. $H$ is not a cycle, since then $\nu(G)=1$. By Corollary~\ref{cor:min} and Proposition~\ref{prop:finite}, $B(H)\in\{K_4,K_5\}$, so $\nu(G)=\nu(H)=\nu(B(H))=1$, a contradiction.
+Let $G$ be $\tC$-saturated on $n\ge6$ vertices with at most $n+7$ edges. $G$ is not complete ($K_n$ has $n(n-3)/2\ge9$ excess edges for $n\ge6$), so $\nu(G)=2$ and $G$ is connected (an edge between two components creates no cycle). Deleting leaves (Lemma~\ref{lem:trees}) yields a leafless $\tC$-saturated core $H$ with the same excess. $H$ has a vertex of degree at least $3$: otherwise $H$, being connected and leafless, is a single vertex or a cycle, and $\nu(G)=\nu(H)\le1$. So $H$ is a simple subdivision of its base $B(H)$, which is connected, has minimum degree at least $3$, $\nu(B(H))=\nu(H)=2$ and excess at most $7$. By Corollary~\ref{cor:min} and Proposition~\ref{prop:finite}, $B(H)\in\{K_4,K_5\}$, so $\nu(G)=\nu(H)=\nu(B(H))=1$, a contradiction.
+
+If $G$ has $n\le15$ vertices and excess $8$, the same argument gives a base $B=B(H)$ of excess $8$ whose minimal realisation is saturated; since the subdivision vector of $R(B)$ is at most that of $H$ coordinatewise, $|V(R(B))|\le|V(H)|\le n\le15$, contradicting Proposition~\ref{prop:finite8}. Hence $\sat(n,\tC)\ge n+9$ for $6\le n\le15$, and with $\sat(n,\tC)\le n+9$ for $n\ge11$ this gives (a) for $11\le n\le15$.
 \end{proof}
 
 \section{Computations and verification}\label{sec:comp}
 
 \begin{itemize}
-\item \emph{Exhaustive saturation search} (subset dynamic programme over chordless cycles; C): all graphs with minimum degree $\ge1$ on $9$ and $10$ vertices; all graphs with minimum degree $\ge2$ on $11$ vertices with at most $20$ edges and on $12$ vertices with at most $21$ edges. Together with Lemma~\ref{lem:trees} this gives Theorem~\ref{thm:main}(a). The program reproduces Ma's Theorems~1.3 and~1.4 for $n=6,\dots,9$.
+\item \emph{Exhaustive saturation search} (subset dynamic programme over chordless cycles; C): all graphs with minimum degree $\ge1$ on $9$ and $10$ vertices; all graphs with minimum degree $\ge2$ on $11$ vertices with at most $20$ edges and on $12$ vertices with at most $21$ edges (generated by \texttt{geng} \cite{nauty} with options \texttt{-c -d1} respectively \texttt{-c -d2}). This suffices: by Lemma~\ref{lem:trees}, deleting a leaf of a saturated graph gives a saturated graph on $n-1$ vertices with one edge fewer, so $\sat(n,\tC)\ge\min\{\sat(n-1,\tC)+1,\,L(n)\}$, where $L(n)$ is the least size of a saturated graph on $n$ vertices without leaves. Together with the constructions this gives Theorem~\ref{thm:main}(a). The program reproduces Ma's Theorems~1.3 and~1.4 for $n=6,\dots,9$.
 \item \emph{Independent checker} (branching on a vertex of maximum degree over chordless cycles through it; Python): agrees on every graph listed in this paper and on the complete histogram for $k=2$, $n=8$.
-\item \emph{Proposition~\ref{prop:finite}}: program \texttt{basechk} enumerates all connected simple underlying graphs with at most $14$ vertices and $\nu\le2$, adds parallel edges and loops in all ways, and tests Lemma~\ref{lem:thread} on $B$ directly. Whenever $|V(R(B))|\le16$ it also builds $R(B)$ and runs the subset programme; the two never disagreed. In total $51{,}569{,}702$ underlying graphs and $5{,}742{,}338$ multigraphs with excess at most $7$ were examined; $150{,}611$ of them have $\nu\le2$, of which $150{,}502$ were also tested through $R(B)$. Only $K_4$ and $K_5$ have a saturated minimal realisation.
-\item \emph{Lean~4}: the saturation of $G_{10}$, $G_{11}$ (subset enumeration in the kernel) and of $G_{16}$ (girth $5$, all $5$- and $6$-cycles, $96$ explicit certificates), with mutation controls; the only axiom used is \texttt{propext}.
+\item \emph{Proposition~\ref{prop:finite}, first program} (\texttt{basechk}, C). It reads all connected simple graphs $U$ (the \emph{underlying} graphs, generated up to isomorphism by \texttt{geng} \cite{nauty}) with $3\le|V(U)|\le14$, maximum degree at most $2c+3-|V(U)|$ (since $\sum_v(d_B(v)-3)=2c-|V(B)|$) and $\nu(U)\le2$ (a necessary condition, as $U\subseteq B$), adds parallel edges and loops in all ways that give minimum degree at least $3$ and excess $c\le7$ (each multiset of added edges on a fixed labelled $U$ is counted once; no further isomorphism reduction), and tests the conditions of Lemma~\ref{lem:thread} on $B$ directly, by a dynamic programme over vertex subsets of $B$. Whenever $|V(R(B))|\le16$ it also builds $R(B)$ and decides its saturation by the subset programme above; the two never disagreed ($150{,}502$ comparisons; the remaining $109$ bases with $\nu\le2$ have $|V(R(B))|>16$). In total $51{,}569{,}702$ underlying graphs (with $\nu\le2$) and $5{,}742{,}338$ multigraphs were examined, $150{,}611$ of them with $\nu\le2$.
+\item \emph{Proposition~\ref{prop:finite}, second program} (\texttt{satcheck2}, C++, written separately and sharing no code with \texttt{basechk}). It enumerates the same multigraphs by a different recursion (multiplicities slot by slot, with a degree-completion cut), now including bases with one or two vertices, and for \emph{every} base, whatever the size of $R(B)$ (up to $30$ vertices), decides the saturation of $R(B)$ itself, without using Lemma~\ref{lem:thread}: it lists all chordless cycles of $R(B)$, uses that $\nu(R)\ge3$ iff $R-(C_1\cup C_2)$ contains a cycle for two disjoint chordless cycles $C_1,C_2$, and that $R+uv$ has three disjoint cycles iff $u$ and $v$ lie in one component of $R-(C_1\cup C_2)$ for such a pair. It reproduces the three counts above exactly, examines in addition the $140$ bases on one or two vertices, and again finds only $K_4$ and $K_5$.
+\item \emph{Proposition~\ref{prop:finite8}} (excess $8$, $|V(R(B))|\le15$, hence $|V(B)|\le15$). \texttt{satcheck2} was run on all underlying graphs with at most $15$ vertices and \texttt{basechk} on those with $4$ to $14$ vertices; for $|V(U)|\ge13$ the underlying graphs were first restricted by the necessary condition $\sum_v\max\{0,3-d_U(v)\}\le2(|V(B)|+8-|E(U)|)$. The $93$ bases on $15$ vertices with $\nu\le2$ (all simple, so $R(B)=B$) were also tested by the subset programme. The bases with $|V(B)|\le3$ are covered by \texttt{satcheck2} only. No saturated $R(B)$ was found.
+\item \emph{Edge spectrum at $n=14$}: random maximal $\tC$-free graphs (adding random edges while $\nu\le2$ and then testing saturation), with and without a bias towards dense graphs, produced for every $m\in[24,41]\cup\{43,47,51,55\}$ a saturated graph on $14$ vertices with $m$ edges. All $22$ witnesses (file \texttt{es14.txt} in the repository) were confirmed saturated by the Python checker and by \texttt{satcheck2}.
+\item \emph{Lean~4}: the saturation of $G_{10}$ and $G_{11}$ and the goodness of all their vertices (subset enumeration in the kernel), and the saturation of $G_{16}$ (girth $5$, all $5$- and $6$-cycles, $96$ explicit certificates, one per non-edge), with negative controls (deliberately altered graphs that the checker rejects); the only axiom used is \texttt{propext}. The goodness of the vertices of $G_{16}$ and the glued graphs for $k=4,5$ were checked by the two programs only.
+\item The search programs were written with the assistance of Claude (Anthropic); all outputs were checked by the independent programs and Lean files described above.
 \end{itemize}
 
 \section{Open questions}
-Determine $\sat(n,\tC)$ for $n\in\{13,14,15\}$ and $\ES(n,\tC)$ for $n\ge14$; determine $\lim_n(\sat(n,\kC)-n)$ for $k\ge4$.
+Determine $\ES(n,\tC)$ for $n\ge14$ (in particular whether $42,44,45,46,48,49,50,52,53,54\in\ES(14,\tC)$); determine $\lim_n(\sat(n,\kC)-n)$ for $k\ge4$.
+
+\section*{Data availability}
+All programs, logs, graph lists and Lean files are available at Zenodo, \url{https://doi.org/10.5281/zenodo.24885707} (version 1.1 matches this paper; the witnesses for Theorem~\ref{thm:main}(d) are in \texttt{es14.txt}), and on GitHub:\\ \url{https://github.com/nathanorlandogowda/sat-disjoint-cycles}.
+
+\section*{Declaration of competing interest}
+The author declares no competing interests.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-During the preparation of this work the author used Claude (Anthropic) in order to write and run the computer searches and to draft the text. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
+During the preparation of this work the author used Claude (Anthropic) in order to assist with drafting the text and writing code. After using this tool/service, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
 
 \begin{thebibliography}{9}
-\bibitem{Ma} Y.~Ma, On the saturation spectrum of the unions of disjoint cycles, Discrete Math.\ (2025) 114418. doi:10.1016/j.disc.2025.114418.
+\bibitem{EP} P.~Erd\H{o}s, L.~P\'osa, On the maximal number of disjoint circuits of a graph, Publ.\ Math.\ Debrecen 9 (1962) 3--12. doi:10.5486/PMD.1962.9.1-2.02.
+\bibitem{FFGJ} R.~Faudree, M.~Ferrara, R.~Gould, M.~Jacobson, $tK_p$-saturated graphs of minimum size, Discrete Math.\ 309 (19) (2009) 5870--5876. doi:10.1016/j.disc.2008.06.036.
+\bibitem{FFS} J.R.~Faudree, R.J.~Faudree, J.R.~Schmitt, A survey of minimum saturated graphs, Electron.\ J.\ Combin.\ (2011) \#DS19. doi:10.37236/41.
+\bibitem{Ju} P.~Justesen, On independent circuits in finite graphs and a conjecture of Erd\H{o}s and P\'osa, Ann.\ Discrete Math.\ 41 (1988) 299--305. doi:10.1016/S0167-5060(08)70467-9.
+\bibitem{KT} L.~K\'aszonyi, Zs.~Tuza, Saturated graphs with minimal number of edges, J.\ Graph Theory 10 (1986) 203--210. doi:10.1002/jgt.3190100209.
+\bibitem{Ma} Y.~Ma, On the saturation spectrum of the unions of disjoint cycles, Discrete Math.\ 348 (6) (2025) 114418. doi:10.1016/j.disc.2025.114418. arXiv:2311.16899.
+\bibitem{ZK} X.~Zhou, N.~Kamiyama, Universal vertices and saturation numbers for disjoint triangles, arXiv:2606.25321 [math.CO] (2026).
+\bibitem{nauty} B.D.~McKay, A.~Piperno, Practical graph isomorphism, II, J.\ Symbolic Comput.\ 60 (2014) 94--112. doi:10.1016/j.jsc.2013.09.003.
 \end{thebibliography}
 
 \end{document}
