@@ -5,7 +5,7 @@ Discrete Mathematics (2025), doi:10.1016/j.disc.2025.114418 (arXiv:2311.16899), 
 
   sat(n, 3C≥3) = n + 8 for every n ≥ 16  (conjectured: n + 11).
 
-Author: Nathan Orlando Gowda (Universitas Padjadjaran). Note: [paper/gowda_sat_disjoint_cycles.pdf](paper/gowda_sat_disjoint_cycles.pdf) (draft, 6 Dec 2026).
+Author: Nathan Orlando Gowda (Universitas Padjadjaran). Zenodo (all versions): [doi:10.5281/zenodo.24885707](https://doi.org/10.5281/zenodo.24885707); v1.0: doi:10.5281/zenodo.24885708. Note: [paper/gowda_sat_disjoint_cycles.pdf](paper/gowda_sat_disjoint_cycles.pdf) (draft, 6 Dec 2026).
 
 | Statement | Status |
 |---|---|
