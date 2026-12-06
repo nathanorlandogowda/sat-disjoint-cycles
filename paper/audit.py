@@ -137,4 +137,31 @@ sat15 = open('../data/b8r/n15_sat.log').read()
 ok &= 'saturated=0' in sat15 and '93 not-saturated' in sat15
 ok &= f1[0] == 0 and f2[0] == 0 and f1[1] >= 13 and free15 == 93
 ok &= r"$9$ & $9$ & $9$" in tex
+
+# ---- v1.2: the block H_26 (k = 4) and the even-k bound
+E = edges("H_{26}")
+a = parse("Y??A?Q???O?i`?GAG??_Oi???o?A@@????A`P?C?C_AAC?O?_O?C?@?_"); n = len(a)
+same = set(map(frozenset, E)) == {frozenset((u, v)) for u in range(n) for v in a[u]} and len(E) == len(set(map(frozenset, E)))
+adj = [set() for _ in range(n)]
+for u, v in E:
+    adj[u].add(v); adj[v].add(u)
+V = set(range(n))
+nu3 = has_k(adj, V, 3) and not has_k(adj, V, 4)
+satd = nu3
+for u, v in itertools.combinations(range(n), 2):
+    if not satd: break
+    if v in adj[u]: continue
+    adj[u].add(v); adj[v].add(u)
+    satd = has_k(adj, V, 4)
+    adj[u].discard(v); adj[v].discard(u)
+H = nx.Graph(E)
+props = (all(d == 3 for _, d in H.degree()), nx.girth(H), nx.node_connectivity(H), nx.diameter(H))
+print("H_26 n", n, "edges", len(E), "identical-to-g6", same, "nu=3", nu3, "4C-saturated", satd, "cubic/girth/conn/diam", props)
+ok &= n == 26 and len(E) == 39 and same and satd and props == (True, 5, 3, 5)
+for j in range(1, 6):
+    k = 2 * j + 2
+    nn, mm = 15 * (j - 1) + 25 + 1, 24 * (j - 1) + 39
+    ok &= (nn == 15 * j + 11) and (mm - nn == 6 * k - 8 - 3 * j) and (6 * k - 8 - 3 * j == 6 * k - 7 - 3 * ((k - 1) // 2) - 1)
+ok &= (6 * 4 - 8 - 3 * 1 == 13) and "4C_{" + B + "ge3})" + B + "le n+13$ for $n" + B + "ge26$" in tex
+print("even-k arithmetic checked (k = 4..12); sat(n,4C) <= n+13 stated")
 print("ALL OK" if ok else "FAIL")

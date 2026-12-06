@@ -1,6 +1,6 @@
 Highlights
 - The saturation number of three vertex-disjoint cycles equals n+8 for n >= 16.
 - This disproves Ma's conjecture sat(n,kC) = n+6k-7 for every k >= 3.
-- A cubic girth-5 graph on 16 vertices gives the upper bound for k = 3.
+- Cubic girth-5 blocks on 16 and 26 vertices give n+8 (k=3) and n+13 (k=4).
 - A thread lemma reduces the lower bound to a finite multigraph check.
 - The finite check was done by two independent programs, with Lean for key graphs.

@@ -13,7 +13,7 @@ conjectured n+11. The upper bound comes from a cubic 3-connected graph of girth 
 reduces, through a thread-shortening lemma, to a finite check over multigraphs with at most 14 vertices, which we
 carried out with two independent programs; the small saturated graphs are also verified in the Lean 4 kernel.
 We also give exact values of the saturation number for every n >= 9, an improved upper bound sat(n, kC_{>=3}) <= n+6k-7-3*floor((k-1)/2) for every
-k >= 3, and saturated graphs on 14 vertices whose numbers of edges lie outside the set predicted by Conjecture 5.3.
+k >= 3 (one less for even k, e.g. sat(n, 4C_{>=3}) <= n+13 against the conjectured n+17), and saturated graphs on 14 vertices whose numbers of edges lie outside the set predicted by Conjecture 5.3.
 
 Since the paper answers questions raised in Discrete Mathematics and uses the extremal and structural methods of
 this journal, we believe it is a good fit. All code, data and Lean files are openly available

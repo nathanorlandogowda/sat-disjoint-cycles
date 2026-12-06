@@ -34,7 +34,7 @@
 \address{Digital Business Study Program, Faculty of Economics and Business, Universitas Padjadjaran, Jl.\ Ir.\ Soekarno km 21, Jatinangor, Sumedang 45363, West Java, Indonesia}
 
 \begin{abstract}
-A graph is $\kC$-saturated if it does not contain $k$ vertex-disjoint cycles but the addition of any edge creates $k$ vertex-disjoint cycles. Ma (Discrete Math.\ 2025) determined $\sat(n,2C_{\ge3})=n+5$, proved $\sat(n,\kC)\le n+6k-7$, and conjectured equality for all $k\ge3$ and $n\ge4k-3$; Ma also conjectured an explicit description of the edge spectrum $\ES(n,\tC)$ for $n\ge14$. We show that both conjectures fail. For $k=3$ we prove that $\sat(n,\tC)=n+8$ for every $n\ge16$, the upper bound coming from a cubic graph of girth $5$ on $16$ vertices; we also determine $\sat(n,\tC)$ for all $n\ge9$: it equals $n+11$, $n+10$ for $n=9,10$, $n+9$ for $11\le n\le15$, and $n+8$ for $n\ge16$. The lower bound reduces, by a thread-shortening lemma, to a finite check over multigraphs with at most $14$ vertices (at most $15$ for the cases $n\le15$), which we carry out with two independent programs. For general $k$ we obtain $\sat(n,\kC)\le n+6k-7-3\lfloor (k-1)/2\rfloor$ for all large $n$. Finally, $\ES(14,\tC)\supseteq[23,41]\cup\{43,47,51,55\}$, which contains $23,24,32,34,38,40,41$, values outside the conjectured set.
+A graph is $\kC$-saturated if it does not contain $k$ vertex-disjoint cycles but the addition of any edge creates $k$ vertex-disjoint cycles. Ma (Discrete Math.\ 2025) determined $\sat(n,2C_{\ge3})=n+5$, proved $\sat(n,\kC)\le n+6k-7$, and conjectured equality for all $k\ge3$ and $n\ge4k-3$; Ma also conjectured an explicit description of the edge spectrum $\ES(n,\tC)$ for $n\ge14$. We show that both conjectures fail. For $k=3$ we prove that $\sat(n,\tC)=n+8$ for every $n\ge16$, the upper bound coming from a cubic graph of girth $5$ on $16$ vertices; we also determine $\sat(n,\tC)$ for all $n\ge9$: it equals $n+11$, $n+10$ for $n=9,10$, $n+9$ for $11\le n\le15$, and $n+8$ for $n\ge16$. The lower bound reduces, by a thread-shortening lemma, to a finite check over multigraphs with at most $14$ vertices (at most $15$ for the cases $n\le15$), which we carry out with two independent programs. For general $k$ we obtain $\sat(n,\kC)\le n+6k-7-3\lfloor (k-1)/2\rfloor$ for all large $n$, and one less for even $k$; in particular $\sat(n,4C_{\ge3})\le n+13$ for $n\ge26$, while the conjectured value is $n+17$. Finally, $\ES(14,\tC)\supseteq[23,41]\cup\{43,47,51,55\}$, which contains $23,24,32,34,38,40,41$, values outside the conjectured set.
 \end{abstract}
 
 \begin{keyword}
@@ -62,7 +62,7 @@ For $n\ge14$, $\ES(n,\tC)=[n+11,3n-11]\cup\{3n-9,3n-6,3n-5\}\cup\{n+1+4t: t\in[5
 \begin{enumerate}
 \item[(a)] $\sat(n,\tC)=n+11$ for $n=9$, $n+10$ for $n=10$, and $n+9$ for $11\le n\le15$.
 \item[(b)] $\sat(n,\tC)=n+8$ for every $n\ge16$; more precisely, $\sat(n,\tC)\ge n+8$ for every $n\ge6$, and there is no $\tC$-saturated graph with excess $8$ on at most $15$ vertices.
-\item[(c)] For $k\ge3$, writing $k-1=2j+r$ with $r\in\{0,1\}$, $\sat(n,\kC)\le n+6k-7-3j$ for $n\ge 15j+4r+1$.
+\item[(c)] For $k\ge3$, writing $k-1=2j+r$ with $r\in\{0,1\}$, $\sat(n,\kC)\le n+6k-7-3j$ for $n\ge 15j+4r+1$. If $k\ge4$ is even, then moreover $\sat(n,\kC)\le n+6k-8-3j$ for $n\ge15j+11$; in particular $\sat(n,4C_{\ge3})\le n+13$ for $n\ge26$.
 \item[(d)] $[23,41]\cup\{43,47,51,55\}\subseteq\ES(14,\tC)$; of these, $23,24,32,34,38,40,41$ are not in the set of Conjecture~\ref{conj2}.
 \end{enumerate}
 In particular Conjecture~\ref{conj1} fails for every $k\ge3$ and all $n\ge15j+4r+1$; for $k=3$ it holds at $n=9$ and fails for every $n\ge10$; and Conjecture~\ref{conj2} is false for every $n\ge14$, since by (a) and (b) there is an $n$-vertex $\tC$-saturated graph with at most $n+9<n+11$ edges.
@@ -85,16 +85,20 @@ Conjecture~\ref{conj1} & $11$ & $11$ & $11$ & $11$ & $11$ & $11$ & $11$ & $11$\\
 
 \section{Constructions}
 
-Let $G_{10}$, $G_{11}$ and $G_{16}$ be the graphs on $\{0,\dots,n-1\}$ with edge sets
+Let $G_{10}$, $G_{11}$, $G_{16}$ and $H_{26}$ be the graphs on $\{0,\dots,n-1\}$ with edge sets
 \begin{align*}
 E(G_{10})&=\{0\,4,0\,5,0\,6,0\,8,1\,4,1\,6,1\,7,1\,9,\\
 &\qquad 2\,5,2\,7,2\,8,2\,9,3\,6,3\,7,3\,8,4\,5,4\,9,5\,8,5\,9,7\,9\},\\
 E(G_{11})&=\{0\,4,0\,5,0\,6,0\,10,1\,5,1\,6,1\,7,2\,6,2\,7,\\
 &\qquad 2\,8,2\,10,3\,7,3\,8,3\,9,4\,8,4\,9,4\,10,5\,9,6\,10,8\,10\},\\
 E(G_{16})&=\{0\,7,0\,8,0\,12,1\,8,1\,9,1\,10,2\,9,2\,11,2\,13,3\,9,3\,14,3\,15,4\,10,4\,13,4\,14,\\
-&\qquad 5\,11,5\,12,5\,14,6\,12,6\,13,6\,15,7\,10,7\,11,8\,15\}.
+&\qquad 5\,11,5\,12,5\,14,6\,12,6\,13,6\,15,7\,10,7\,11,8\,15\},\\
+E(H_{26})&=\{0\,8,0\,12,0\,16,1\,6,1\,14,1\,21,2\,13,2\,16,2\,19,3\,15,\\
+&\qquad 3\,23,3\,25,4\,7,4\,10,4\,16,5\,11,5\,12,5\,21,6\,22,6\,24,\\
+&\qquad 7\,11,7\,18,8\,17,8\,23,9\,11,9\,17,9\,22,10\,13,10\,15,12\,20,\\
+&\qquad 13\,24,14\,18,14\,20,15\,21,17\,25,18\,23,19\,20,19\,22,24\,25\}.
 \end{align*}
-$G_{16}$ is cubic, $3$-connected, has girth $5$ and diameter $4$, and its automorphism group has order $4$. Among the $49$ connected cubic graphs of girth at least $5$ on $16$ vertices it is the only $\tC$-saturated one (both programs).
+$G_{16}$ is cubic, $3$-connected, has girth $5$ and diameter $4$, and its automorphism group has order $4$. Among the $49$ connected cubic graphs of girth at least $5$ on $16$ vertices it is the only $\tC$-saturated one (both programs). $H_{26}$ is cubic, $3$-connected, has girth $5$ and diameter $5$; it was found by a local search over cubic graphs (degree-preserving edge switches).
 
 Let $G$ be a graph with $\nu(G)=x$. A vertex $y$ of $G$ is \emph{good} if for every $z\ne y$ there is a $y$--$z$ path $P$ such that $\nu(G-V(P))\ge x$; for a $\tC$-saturated graph that is not complete, $x=2$. Applying this to any $z\ne y$ gives $\nu(G-y)\ge x$.
 
@@ -106,9 +110,9 @@ Trees create no cycles, so the new graph $G'$ has $\nu(G')=\nu(G)\le k-1$, and n
 \end{proof}
 
 \begin{proposition}\label{prop:graphs}
-$G_{10}$, $G_{11}$, $G_{16}$ are $\tC$-saturated and all their vertices are good.
+$G_{10}$, $G_{11}$, $G_{16}$ are $\tC$-saturated and all their vertices are good. $H_{26}$ is $4C_{\ge3}$-saturated, $\nu(H_{26})=3$, and all its vertices are good.
 \end{proposition}
-This is a finite verification; we checked it with two independent programs and, except for the goodness of the vertices of $G_{16}$, in the Lean~4 kernel (Section~\ref{sec:comp}). For $G_{16}$ a short argument for $\nu(G_{16})\le2$ is available: three disjoint cycles in a graph of girth $5$ on $16$ vertices have lengths $5,5,5$ or $5,5,6$, so they are $5$- and $6$-cycles, and $G_{16}$ has exactly four $5$-cycles and thirteen $6$-cycles, no three of which are pairwise disjoint.
+This is a finite verification; we checked it with two independent programs and, except for the goodness of the vertices of $G_{16}$ and the statements on $H_{26}$, in the Lean~4 kernel; $H_{26}$ was checked by three independent programs (Section~\ref{sec:comp}). For $G_{16}$ a short argument for $\nu(G_{16})\le2$ is available: three disjoint cycles in a graph of girth $5$ on $16$ vertices have lengths $5,5,5$ or $5,5,6$, so they are $5$- and $6$-cycles, and $G_{16}$ has exactly four $5$-cycles and thirteen $6$-cycles, no three of which are pairwise disjoint.
 
 The upper bounds $\sat(n,\tC)\le n+9$ for $n\ge11$ and $\le n+8$ for $n\ge16$ follow from Proposition~\ref{prop:graphs} and Lemma~\ref{lem:trees}; the exact values in (a) for $n\le12$ come from the exhaustive search of Section~\ref{sec:comp}, and for $13\le n\le15$ from Propositions~\ref{prop:finite} and~\ref{prop:finite8}; for $n=9$ the upper bound is Ma's construction.
 
@@ -120,6 +124,8 @@ Let $D_1,\dots,D_s$ be graphs with $\nu(D_t)=x_t\ge1$ such that $D_t$ is $(x_t+1
 Every cycle of $D$ lies in one $D_t$, and at most one of a family of disjoint cycles passes through $y$; so $\nu(D)\le\sum_t x_t$, with equality because $\nu(D_t-y)\ge x_t$ for all $t$. Let $k=1+\sum_t x_t$. A non-edge inside $D_t$ gives $x_t+1$ disjoint cycles in $D_t+e$, and $D_{t'}-y$ contains $x_{t'}$ disjoint cycles for $t'\ne t$: together $k$. For a non-edge $uv$ with $u\in V(D_t)\setminus\{y\}$, $v\in V(D_{t'})\setminus\{y\}$, $t\ne t'$, take goodness paths $P$ from $y$ to $u$ in $D_t$ and $P'$ from $y$ to $v$ in $D_{t'}$; the cycle $P\cup P'+uv$, $x_t$ disjoint cycles of $D_t-V(P)$, $x_{t'}$ of $D_{t'}-V(P')$ and $x_{t''}$ of $D_{t''}-y$ for the other $t''$ give $k$ disjoint cycles. The same paths show that $y$ is good in $D$.
 \end{proof}
 Take $j$ copies of $G_{16}$ ($x=2$) and $r$ copies of $K_5$ ($x=1$; $K_5$ is $2C_{\ge3}$-saturated, being complete, and every vertex is good since $K_5-\{y,z\}=K_3$). Lemma~\ref{lem:glue} gives a $kC_{\ge3}$-saturated graph, $k=2j+r+1$, with $15j+4r+1$ vertices and $24j+10r$ edges, that is, excess $9j+6r-1=6k-7-3j$, and a good vertex at which Lemma~\ref{lem:trees} attaches a tree. For $k=4$ ($n=20$) and $k=5$ ($n=31$) we also checked the glued graphs directly by computer.
+
+If $k$ is even, so $r=1$ and $j\ge1$, replace one copy of $G_{16}$ and the copy of $K_5$ (together $x=3$, with $15+4$ vertices and $24+10$ edges besides the common vertex) by one copy of $H_{26}$ ($x=3$, with $25$ vertices and $39$ edges besides the common vertex). Lemma~\ref{lem:glue} gives a $kC_{\ge3}$-saturated graph with $15j+11$ vertices and $24j+15$ edges, that is, excess $9j+4=6k-8-3j$, again with a good vertex. For $k=4$ this is $H_{26}$ itself; for $k=6$ ($G_{16}$ and $H_{26}$, $n=41$) and $k=8$ (two copies of $G_{16}$ and $H_{26}$, $n=56$) we also checked the glued graphs directly by computer.
 
 \section{The lower bound}
 
@@ -183,12 +189,13 @@ If $G$ has $n\le15$ vertices and excess $8$, the same argument gives a base $B=B
 \item \emph{Proposition~\ref{prop:finite}, second program} (\texttt{satcheck2}, C++, written separately and sharing no code with \texttt{basechk}). It enumerates the same multigraphs by a different recursion (multiplicities slot by slot, with a degree-completion cut), now including bases with one or two vertices, and for \emph{every} base, whatever the size of $R(B)$ (up to $30$ vertices), decides the saturation of $R(B)$ itself, without using Lemma~\ref{lem:thread}: it lists all chordless cycles of $R(B)$, uses that $\nu(R)\ge3$ iff $R-(C_1\cup C_2)$ contains a cycle for two disjoint chordless cycles $C_1,C_2$, and that $R+uv$ has three disjoint cycles iff $u$ and $v$ lie in one component of $R-(C_1\cup C_2)$ for such a pair. It reproduces the three counts above exactly, examines in addition the $140$ bases on one or two vertices, and again finds only $K_4$ and $K_5$.
 \item \emph{Proposition~\ref{prop:finite8}} (excess $8$, $|V(R(B))|\le15$, hence $|V(B)|\le15$). \texttt{satcheck2} was run on all underlying graphs with at most $15$ vertices and \texttt{basechk} on those with $4$ to $14$ vertices; for $|V(U)|\ge13$ the underlying graphs were first restricted by the necessary condition $\sum_v\max\{0,3-d_U(v)\}\le2(|V(B)|+8-|E(U)|)$. The $93$ bases on $15$ vertices with $\nu\le2$ (all simple, so $R(B)=B$) were also tested by the subset programme. The bases with $|V(B)|\le3$ are covered by \texttt{satcheck2} only. No saturated $R(B)$ was found.
 \item \emph{Edge spectrum at $n=14$}: random maximal $\tC$-free graphs (adding random edges while $\nu\le2$ and then testing saturation), with and without a bias towards dense graphs, produced for every $m\in[24,41]\cup\{43,47,51,55\}$ a saturated graph on $14$ vertices with $m$ edges. All $22$ witnesses (file \texttt{es14.txt} in the repository) were confirmed saturated by the Python checker and by \texttt{satcheck2}.
+\item \emph{The block $H_{26}$ and the glued graphs for $k=6,8$}: checked by three separately written programs (a memoised backtracking search over chordless cycles through a vertex of minimum degree, and two programs that list all chordless cycles and test, for every union $D$ of $k-1$ pairwise disjoint chordless cycles, whether $G-D$ contains a cycle and which pairs lie in a common component of $G-D$). All three report $\nu=k-1$, $kC_{\ge3}$-saturation and that every vertex is good.
 \item \emph{Lean~4}: the saturation of $G_{10}$ and $G_{11}$ and the goodness of all their vertices (subset enumeration in the kernel), and the saturation of $G_{16}$ (girth $5$, all $5$- and $6$-cycles, $96$ explicit certificates, one per non-edge), with negative controls (deliberately altered graphs that the checker rejects); the only axiom used is \texttt{propext}. The goodness of the vertices of $G_{16}$ and the glued graphs for $k=4,5$ were checked by the two programs only.
 \item The search programs were written with the assistance of Claude (Anthropic); all outputs were checked by the independent programs and Lean files described above.
 \end{itemize}
 
 \section{Open questions}
-Determine $\ES(n,\tC)$ for $n\ge14$ (in particular whether $42,44,45,46,48,49,50,52,53,54\in\ES(14,\tC)$); determine $\lim_n(\sat(n,\kC)-n)$ for $k\ge4$.
+Determine $\ES(n,\tC)$ for $n\ge14$ (in particular whether $42,44,45,46,48,49,50,52,53,54\in\ES(14,\tC)$); determine $\lim_n(\sat(n,\kC)-n)$ for $k\ge4$. For $k=4$ the methods of Section~3 extend verbatim (Lemma~\ref{lem:thread} and Corollary~\ref{cor:min} hold with $\nu\le k-1$ and $k-1$ disjoint cycles in place of $\nu\le2$ and two cycles), but the finite search over bases of excess up to $12$ on up to $24$ vertices is much larger; we do not know whether $\sat(n,4C_{\ge3})=n+13$ for large $n$.
 
 \section*{Data availability}
 All programs, logs, graph lists and Lean files are available at Zenodo, \url{https://doi.org/10.5281/zenodo.24885707} (version 1.1 matches this paper; the witnesses for Theorem~\ref{thm:main}(d) are in \texttt{es14.txt}), and on GitHub:\\ \url{https://github.com/nathanorlandogowda/sat-disjoint-cycles}.

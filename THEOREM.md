@@ -134,3 +134,9 @@ Labels: L1–L3 PROVEN (short); L4–L6 PROVEN (proof sketch in note §3, to be 
 Exact values: sat(n,3C>=3) = n+11 (n=9), n+10 (n=10), n+9 (11<=n<=15), n+8 (n>=16). n=13..15 are new: PROVEN, computer-assisted
 (Proposition prop:finite8 of the paper; two independent programs). ES(14,3C>=3) contains [23,41] u {43,47,51,55}.
 The paper (paper/gowda_sat_disjoint_cycles.pdf) supersedes the sketches above; run `python -I audit.py` inside paper/.
+
+---
+## v1.2 update (Dec 7, 2026)
+H26 (cubic, girth 5, 26 vertices, 39 edges) is 4C>=3-saturated, nu = 3, all vertices good (COMPUTED by three programs:
+B/chk.c, B/indep4.cpp, code/k4/gchk.cpp). Hence sat(n,4C>=3) <= n+13 for n >= 26 and, for even k = 2j+2 >= 4,
+sat(n,kC>=3) <= n+6k-8-3j for n >= 15j+11 (PROVEN from the gluing and tree lemmas). k = 4 lower bound: OPEN.
