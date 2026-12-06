@@ -1,0 +1,3 @@
+'G11_sat' depends on axioms: [propext]
+'G11_allgood' depends on axioms: [propext]
+EXIT 0

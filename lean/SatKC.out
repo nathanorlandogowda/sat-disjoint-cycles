@@ -1,0 +1,2 @@
+'G10_sat' depends on axioms: [propext]
+'G10_allgood' depends on axioms: [propext]

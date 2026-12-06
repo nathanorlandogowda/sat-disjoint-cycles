@@ -1,0 +1,19 @@
+n=13 k=3 samples=4000 bias=0
+  m=24 (n+11, 3n-15) count=4 e.g. L@g|A`?ECMOP_p
+  m=25 (n+12, 3n-14) count=7 e.g. LcLV?\XgIC@@_A
+  m=26 (n+13, 3n-13) count=28 e.g. LodC[\??r_CYaH
+  m=27 (n+14, 3n-12) count=84 e.g. LOEU_dPS?IJoKx
+  m=28 (n+15, 3n-11) count=222 e.g. LKbN~[??`ADMCA
+  m=29 (n+16, 3n-10) count=326 e.g. LT[DwRSS`d?@cq
+  m=30 (n+17, 3n-9) count=521 e.g. LcIgT[?JyPD}@_
+  m=31 (n+18, 3n-8) count=500 e.g. LICK{lZOofQo?h
+  m=32 (n+19, 3n-7) count=508 e.g. LKDH?R|_~ziDG?
+  m=33 (n+20, 3n-6) count=167 e.g. LAC?YG@^|@~~aC
+  m=34 (n+21, 3n-5) count=621 e.g. LCgHyO^Nm\_YGI
+  m=35 (n+22, 3n-4) count=95 e.g. LaO@iA_~}YzJOF
+  m=36 (n+23, 3n-3) count=40 e.g. LiBfWwEPfniDPa
+  m=37 (n+24, 3n-2) count=9 e.g. L~xIFFywN@GgwG
+  m=38 (n+25, 3n-1) count=563 e.g. LorUZFAOc?x|}j
+  m=42 (n+29, 3n+3) count=256 e.g. LPGf~}zWGHC[~x
+  m=46 (n+33, 3n+7) count=43 e.g. LF{Wor~GE~z~EJ
+  m=50 (n+37, 3n+11) count=6 e.g. LFCOf~~~wbaM~~

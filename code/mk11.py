@@ -1,0 +1,6 @@
+s = open('lean/SatKC.lean', encoding='utf-8').read()
+s = s.replace("def G10 : List Nat := [368, 720, 928, 448, 547, 789, 11, 526, 45, 182]", "def G11 : List Nat := [1136, 224, 1472, 896, 1793, 515, 1031, 14, 1052, 56, 341]")
+s = s.replace("10 G10", "11 G10").replace("G10", "G11")
+s = s.replace("(List.range 10)", "(List.range 11)").replace("1023 - 2 ^", "2047 - 2 ^")
+s = s.replace("10-vertex, 20-edge graph (counterexample to Ma, DM 2025, Conjecture 5.1 at k = 3)", "11-vertex, 20-edge graph G11 = J?bFB_wFDT? (sat(11,3C) = n+9)")
+open('lean/SatKC11.lean', 'w', encoding='utf-8').write(s); print("ok")

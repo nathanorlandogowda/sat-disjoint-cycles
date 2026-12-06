@@ -1,0 +1,18 @@
+k=3 n=10 saturated=809
+  m=20 (n+10) count=2 e.g. I?qmbasZO
+  m=21 (n+11) count=71 e.g. I?qdRJL]o
+  m=22 (n+12) count=83 e.g. I?bc~`w}_
+  m=23 (n+13) count=59 e.g. I?bFVT{|G
+  m=24 (n+14) count=131 e.g. I?bFVVstw
+  m=25 (n+15) count=181 e.g. I?bFVam~w
+  m=26 (n+16) count=151 e.g. I?bFFjt~w
+  m=27 (n+17) count=100 e.g. I?bFFb~~w
+  m=28 (n+18) count=10 e.g. I?aM]Z~~w
+  m=29 (n+19) count=7 e.g. I?bAV~~~w
+  m=30 (n+20) count=10 e.g. I?aK^~~~w
+  m=31 (n+21) count=3 e.g. I?bvnnv|w
+  m=35 (n+25) count=1 e.g. I?B~~~~~w
+
+real	19m8.428s
+user	0m0.061s
+sys	0m0.046s

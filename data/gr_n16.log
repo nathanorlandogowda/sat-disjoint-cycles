@@ -1,0 +1,23 @@
+n=16 k=3 samples=4000 bias=0
+  m=26 (n+10, 3n-22) count=1 e.g. OGCYLBO??A@GwO@CBCL??
+  m=27 (n+11, 3n-21) count=1 e.g. OC@aI_@ACaAAY_?G@pCa@
+  m=28 (n+12, 3n-20) count=11 e.g. OIBGtC??p_QITA?CGC?`C
+  m=29 (n+13, 3n-19) count=43 e.g. OC?@GOg_H@PhGIQa_?oaI
+  m=30 (n+14, 3n-18) count=104 e.g. O?zK??OiGST`E_wOA_A?O
+  m=31 (n+15, 3n-17) count=183 e.g. OcBIeGo?aAK__?ATIggB?
+  m=32 (n+16, 3n-16) count=185 e.g. OWRTW_CGs?_GzsA?@A@@C
+  m=33 (n+17, 3n-15) count=275 e.g. Oe?TKcHsD]?Ss?WOY???A
+  m=34 (n+18, 3n-14) count=259 e.g. OOX?SA}Hgg?TOGJl?C`?@
+  m=35 (n+19, 3n-13) count=457 e.g. OOBgWGf@JWO?F??CAgcZp
+  m=36 (n+20, 3n-12) count=330 e.g. O?RGI[c@?\@gD@XP?_MIw
+  m=37 (n+21, 3n-11) count=594 e.g. OO_?K?GK?g?K@@OOV~{Vj
+  m=38 (n+22, 3n-10) count=207 e.g. OgqAW?Ac?O^~?DGJ`?auG
+  m=39 (n+23, 3n-9) count=224 e.g. ODIWWGSnwyc_@C??bbIW_
+  m=40 (n+24, 3n-8) count=132 e.g. OOA??CG}wAcAu~MEgUO?h
+  m=41 (n+25, 3n-7) count=482 e.g. OdB_CGBbFXYf?G`B[bwA?
+  m=42 (n+26, 3n-6) count=52 e.g. O?BwIWClqG?El{@AA_Lmk
+  m=43 (n+27, 3n-5) count=25 e.g. O?D??BnkWJ?Ek|@c?ETZl
+  m=44 (n+28, 3n-4) count=5 e.g. Oi|EETGoUAWkqv?CWGUAC
+  m=45 (n+29, 3n-3) count=304 e.g. OgQFVsO@?GGSOoOoNXZ]N
+  m=49 (n+33, 3n+1) count=107 e.g. Os?FfkC~sOOY_s{v`WCDA
+  m=53 (n+37, 3n+5) count=19 e.g. O?A|wNnP?L\|CHn~?siC?
