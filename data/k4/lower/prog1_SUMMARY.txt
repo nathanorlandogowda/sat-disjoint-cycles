@@ -1,0 +1,8 @@
+basek c=1 bases 3 nu=3 0 sat 0
+basek c=2 bases 24 nu=3 3 sat 0
+basek c=3 bases 211 nu=3 65 sat 0
+basek c=4 bases 2052 nu=3 870 sat 0
+basek c=5 bases 23636 nu=3 9869 sat 0
+basek c=6 bases 330689 nu=3 105688 sat 0
+basek c=7 bases 5611598 nu=3 1129742 sat 0
+basek c=8 U 8374948822 bases 113516781 nu=3 12506903 sat 0

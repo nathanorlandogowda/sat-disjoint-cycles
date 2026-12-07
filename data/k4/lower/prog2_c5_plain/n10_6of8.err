@@ -1,0 +1,1 @@
+PROG2 K=4 C=5 U 310 U_nu<K 310 bases 56 nu>=K 42 nu<K-1 4 nu=K-1 10 saturated 0

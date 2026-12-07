@@ -1,0 +1,1 @@
+PROG2 K=4 C=5 U 70 U_nu<K 70 bases 16 nu>=K 6 nu<K-1 1 nu=K-1 9 saturated 0

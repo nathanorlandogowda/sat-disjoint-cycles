@@ -140,3 +140,9 @@ The paper (paper/gowda_sat_disjoint_cycles.pdf) supersedes the sketches above; r
 H26 (cubic, girth 5, 26 vertices, 39 edges) is 4C>=3-saturated, nu = 3, all vertices good (COMPUTED by three programs:
 B/chk.c, B/indep4.cpp, code/k4/gchk.cpp). Hence sat(n,4C>=3) <= n+13 for n >= 26 and, for even k = 2j+2 >= 4,
 sat(n,kC>=3) <= n+6k-8-3j for n >= 15j+11 (PROVEN from the gluing and tree lemmas). k = 4 lower bound: OPEN.
+
+
+## v1.3 (7 Dec 2026): k = 4 lower bound
+**Theorem (PROVEN, computer-assisted).** sat(n, 4C≥3) ≥ n+9 for every n ≥ 6; with H26, n+9 ≤ sat(n,4C≥3) ≤ n+13 for n ≥ 26.
+Reduction: thread lemma and minimal realisation for k = 4 (`data/k4/THREAD_K4.md`, paper Section 3); K_n has excess ≥ 9 for n ≥ 6.
+Finite part: no connected multigraph B with min degree ≥ 3, ν(B) = 3, excess ≤ 8 has a 4C≥3-saturated R(B) (basek and prog2 agree per level: c=7 5,611,598 bases / 1,129,742 with ν=3; c=8 113,516,781 / 12,506,903 from 8,374,948,822 underlying graphs; 0 saturated). Levels c ≥ 9 not attempted (ETA ~80x per level, `data/k4/ETA.md`).

@@ -1,0 +1,4 @@
+n=7 graphs 813 saturated 0
+n=8 graphs 8655 saturated 0
+n=9 graphs 108247 saturated 0
+n=10 graphs 1335734 saturated 0

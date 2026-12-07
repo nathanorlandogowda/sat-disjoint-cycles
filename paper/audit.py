@@ -164,4 +164,38 @@ for j in range(1, 6):
     ok &= (nn == 15 * j + 11) and (mm - nn == 6 * k - 8 - 3 * j) and (6 * k - 8 - 3 * j == 6 * k - 7 - 3 * ((k - 1) // 2) - 1)
 ok &= (6 * 4 - 8 - 3 * 1 == 13) and "4C_{" + B + "ge3})" + B + "le n+13$ for $n" + B + "ge26$" in tex
 print("even-k arithmetic checked (k = 4..12); sat(n,4C) <= n+13 stated")
+
+# ---- v1.3: k = 4 lower bound (Proposition prop:finite4), recomputed from the per-chunk logs of both programs ----
+import glob, os, re
+def levelsum(pattern, keys):
+    tot = dict((k, 0) for k in keys); files = glob.glob(pattern)
+    for f in files:
+        w = open(f).read().split()
+        for k in keys:
+            tot[k] += int(w[w.index(k) + 1])
+    return tot, len(files)
+L = '../data/k4/lower/'
+agree = True
+for c in range(1, 9):
+    p1, n1 = levelsum(L + 'prog1_c%d/*.err' % c, ['bases', 'nu=K-1', 'saturated'])
+    d2 = 'prog2_c%d_%s' % (c, 'plain' if c <= 7 else 'pruned')
+    p2, n2 = levelsum(L + d2 + '/*.err', ['bases', 'nu=K-1', 'saturated'])
+    same = (p1['bases'], p1['nu=K-1']) == (p2['bases'], p2['nu=K-1']) and p1['saturated'] == 0 == p2['saturated'] and n1 > 0 and n2 > 0
+    print("k=4 c=%d prog1 %s (%d chunks) prog2 %s (%d chunks) agree+none saturated: %s" % (c, p1, n1, p2, n2, same))
+    agree &= same
+    if c == 7: ok &= (p1['bases'], p1['nu=K-1']) == (5611598, 1129742)
+    if c == 8:
+        ok &= (p1['bases'], p1['nu=K-1']) == (113516781, 12506903)
+        u8, _ = levelsum(L + 'prog1_c8/*.err', ['U'])
+        ok &= u8['U'] == 8374948822
+ok &= agree
+dl = open(L + 'direct_summary.txt').read()
+dn = sum(int(x) for x in re.findall(r'graphs (\d+)', dl)); ds = sum(int(x) for x in re.findall(r'saturated (\d+)', dl))
+print("direct check n=7..10, excess <= 8:", dn, "graphs,", ds, "saturated")
+ok &= dn == 1453449 and ds == 0
+for t in ["5{,}611{,}598", "1{,}129{,}742", "113{,}516{,}781", "12{,}506{,}903", "8{,}374{,}948{,}822", "1{,}453{,}449",
+          "4C_{" + B + "ge3})" + B + "ge n+9$ for every $n" + B + "ge6$"]:
+    ok &= t in tex
+ok &= all(n * (n - 3) // 2 >= 9 for n in range(6, 40))
+print("k=4 lower bound n+9 (n >= 6) numbers checked")
 print("ALL OK" if ok else "FAIL")

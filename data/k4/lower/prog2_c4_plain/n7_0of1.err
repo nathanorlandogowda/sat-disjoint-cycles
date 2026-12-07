@@ -1,0 +1,1 @@
+PROG2 K=4 C=4 U 311 U_nu<K 311 bases 246 nu>=K 102 nu<K-1 35 nu=K-1 109 saturated 0
